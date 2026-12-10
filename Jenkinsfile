@@ -21,7 +21,14 @@ pipeline {
         stage('Run Selenium Tests (Maven)') {
             steps {
                 sh '''
-                    MVN_BIN=$(command -v mvn || echo "/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven3/bin/mvn")
+                    if command -v mvn >/dev/null 2>&1; then
+                        MVN_BIN=$(command -v mvn)
+                    else
+                        if [ ! -x /tmp/apache-maven-3.9.9/bin/mvn ]; then
+                            curl -sL https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz | tar -xz -C /tmp
+                        fi
+                        MVN_BIN=/tmp/apache-maven-3.9.9/bin/mvn
+                    fi
                     "$MVN_BIN" test -DbaseUrl=${BASE_URL}
                 '''
             }
