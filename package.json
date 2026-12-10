@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress E2E test for Ameya Sagwekar Portfolio Command Palette",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
