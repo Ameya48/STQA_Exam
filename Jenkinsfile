@@ -20,7 +20,10 @@ pipeline {
 
         stage('Run Selenium Tests (Maven)') {
             steps {
-                sh "mvn test -DbaseUrl=${BASE_URL}"
+                sh '''
+                    MVN_BIN=$(command -v mvn || echo "/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven3/bin/mvn")
+                    "$MVN_BIN" test -DbaseUrl=${BASE_URL}
+                '''
             }
         }
 
